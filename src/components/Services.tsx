@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 const Services = () => {
   const navigate = useNavigate();
-  
+
   const services = [
     {
       icon: Globe,
@@ -59,13 +59,17 @@ const Services = () => {
             {services.map((service, index) => (
               <div
                 key={service.category}
-                onClick={() => navigate(service.path)}
+                onClick={() => {
+                  navigate(service.path);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+
                 className="group relative glass-effect p-8 rounded-2xl hover:scale-105 transition-all duration-300 cursor-pointer overflow-hidden"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 {/* Gradient Overlay on Hover */}
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 transition-opacity`} />
-                
+
                 {/* Icon */}
                 <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${service.color} p-3 mb-6 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300`}>
                   <service.icon className="w-full h-full text-white" />

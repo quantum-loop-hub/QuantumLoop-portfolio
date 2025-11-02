@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import logo from "@/assets/logo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -55,7 +56,7 @@ const Navbar = () => {
             className="flex items-center gap-2 group"
           >
             <img
-              src="./logo.png" // <-- change this to your actual logo path (e.g., /assets/logo.svg)
+              src= {logo} // <-- change this to your actual logo path (e.g., /assets/logo.svg)
               alt="Quantum Loop Logo"
               className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110"
             />
